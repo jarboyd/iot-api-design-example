@@ -3,5 +3,30 @@ syntax = "proto3";
 package charging.tariff.v1;
 
 message Tariff {
+    reserved 2;
+    reserved "price_per_kwh_in_cents";
+    
     string tariff_id = 1;
+    uint32 price_per_kwh_ct = 3; // relevant for billing -> int
+}
+
+message CreateTariffRequest {
+    string price_per_kwh_ct = 1;
+}
+
+message GetTariffRequest {
+    string tariff_id = 1;
+}
+
+message GetTariffsRequest {}
+
+message GetTariffsResponse {
+    repeated Tariff tariffs = 1;
+}
+
+
+service TariffService {
+    rpc CreateTariff(CreateTariffRequest) returns (Tariff);
+    rpc GetTariff(GetTariffRequest) returns (Tariff);
+    rpc GetTariffs(GetTariffsRequest) returns (GetTariffsResponse);
 }

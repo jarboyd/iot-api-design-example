@@ -11,3 +11,26 @@ message Measurement {
     uint32 total_energy_wh = 5; // relevant for billing -> integer
     double temperature_c = 6;
 }
+
+message LogMeasurementRequest {
+    string charging_session_id = 1;
+    uint64 timestamp_unix = 2;
+
+    uint32 power_w = 3;
+    uint32 total_energy_w = 4;
+    double temperature_c = 6;
+}
+
+message GetMeasurementsRequest {
+    string charging_session_id = 1;
+}
+
+message GetMeasurementsResponse {
+    repeated Measurement measurements = 1;
+}
+
+service MeteringService {
+    rpc LogMeasurement(LogMeasurementRequest) returns (Measurement);
+    rpc GetMeasurements(GetMeasurementsRequest) returns (GetMeasurementsResponse);
+    rpc GetMeasurementsStream(GetMeasurementsRequest) returns (stream Measurement);
+}
