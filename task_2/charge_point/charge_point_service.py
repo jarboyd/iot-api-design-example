@@ -49,6 +49,12 @@ class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
                 "Charge point ID is required"
             )
 
+        if not request.session_id:
+            context.abort(
+                grpc.StatusCode.INVALID_ARGUMENT,
+                "Session ID is required"
+            )
+
         try:
             charge_point = self.repository.reserve_charge_point(
                 request.charge_point_id,
