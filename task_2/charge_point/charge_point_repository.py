@@ -66,3 +66,54 @@ class ChargePointRepository:
             charge_point["current_session_id"] = session_id
 
             return charge_point.copy()
+
+    
+    def occupy_charge_point(self, charge_point_id: str, session_id: str) -> dict:
+
+        with self._lock:
+
+            charge_point = self._charge_points.get(charge_point_id)
+
+            if charge_point is None:
+                raise KeyError("Charge point not found")
+
+            if charge_point["status"] != charge_point_pb2.CHARGE_POINT_STATUS_RESERVED:
+                raise ValueError("Charge point is not reserved")
+
+            if charge_point["current_session_id"] != session_id:
+                raise ValueError("Charge point is reserved for another session")
+
+            charge_point["status"] = (
+                charge_point_pb2.CHARGE_POINT_STATUS_OCCUPIED
+            )
+
+            return charge_point.copy()
+
+    
+    def release_charge_point(self, charge_point_id: str, session_id: str) -> dict:
+
+        with self._lock:
+
+            charge_point = self._charge_points.get(charge_point_id)
+
+            if charge_point is None:
+                raise KeyError("Charge point not found")
+
+            if charge_point["status"] not in (
+                charge_point_pb2.CHARGE_POINT_STATUS_RESERVED,
+                charge_point_pb2.CHARGE_POINT_STATUS_OCCUPIED
+            ):
+                raise ValueError("Charge point is not reserved or occupied")
+
+            if charge_point["current_session_id"] != session_id:
+                raise ValueError("Charge point belongs to another session")
+
+            charge_point["status"] = (
+                charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE
+            )
+
+            charge_point["current_session_id"] = ""
+
+            return charge_point.copy()
+
+

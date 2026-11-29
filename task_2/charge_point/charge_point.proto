@@ -27,7 +27,19 @@ message ReserveChargePointRequest {
   string session_id = 2;
 }
 
+message OccupyChargePointRequest {
+  string charge_point_id = 1;
+  string session_id = 2;
+}
+
+message ReleaseChargePointRequest {
+  string charge_point_id = 1;
+  string session_id = 2;
+}
+
 service ChargePointService {
   rpc GetChargePoint(GetChargePointRequest) returns (ChargePoint);
   rpc ReserveChargePoint(ReserveChargePointRequest) returns (ChargePoint);
+  rpc OccupyChargePoint(OccupyChargePointRequest) returns (ChargePoint);
+  rpc ReleaseChargePoint(ReleaseChargePointRequest) returns (ChargePoint);
 }
