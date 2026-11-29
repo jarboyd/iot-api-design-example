@@ -9,29 +9,60 @@ class ChargePointRepository:
 
         #Testdaten
         self._charge_points = {
-            "CP-001": charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE,
-            "CP-002": charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE,
-            "CP-003": charge_point_pb2.CHARGE_POINT_STATUS_OCCUPIED,
-            "CP-004": charge_point_pb2.CHARGE_POINT_STATUS_OUT_OF_SERVICE
+            "CP-001": {
+                "status": charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE,
+                "location": "Wolfenbuettel",
+                "max_power_kw": 22,
+                "current_session_id": ""
+            },
+            "CP-002": {
+                "status": charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE,
+                "location": "Braunschweig",
+                "max_power_kw": 50,
+                "current_session_id": ""
+            },
+            "CP-003": {
+                "status": charge_point_pb2.CHARGE_POINT_STATUS_OCCUPIED,
+                "location": "Wolfsburg",
+                "max_power_kw": 150,
+                "current_session_id": "CS-a1b2"
+            },
+            "CP-004": {
+                "status": charge_point_pb2.CHARGE_POINT_STATUS_OUT_OF_SERVICE,
+                "location": "Goslar",
+                "max_power_kw": 11,
+                "current_session_id": ""
+            }
         }
 
-    def get_charge_point(self, charge_point_id: str) -> int | None:
-        return self._charge_points.get(charge_point_id)    
-
-    def reserve_charge_point(self, charge_point_id: str) -> int:
+    def get_charge_point(self, charge_point_id: str) -> dict | None:
 
         with self._lock:
 
-            status = self.get_charge_point(charge_point_id)
+            charge_point = self._charge_points.get(charge_point_id)
 
-            if status is None:
+            if charge_point is None:
+                return None
+
+            return charge_point.copy()
+
+
+    def reserve_charge_point(self, charge_point_id: str, session_id: str) -> dict:
+
+        with self._lock:
+
+            charge_point = self._charge_points.get(charge_point_id)
+
+            if charge_point is None:
                 raise KeyError("Charge point not found")
 
-            if status != charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE:
+            if charge_point["status"] != charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE:
                 raise ValueError("Charge point is not available")
 
-            self._charge_points[charge_point_id] = (
-                charge_point_pb2.CHARGE_POINT_STATUS_OCCUPIED
+            charge_point["status"] = (
+                charge_point_pb2.CHARGE_POINT_STATUS_RESERVED
             )
 
-            return self._charge_points[charge_point_id]
+            charge_point["current_session_id"] = session_id
+
+            return charge_point.copy()

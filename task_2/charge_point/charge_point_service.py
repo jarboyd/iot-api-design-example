@@ -1,3 +1,4 @@
+
 import grpc
 from charge_point import charge_point_pb2
 from charge_point import charge_point_pb2_grpc
@@ -14,21 +15,26 @@ class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
 
         if not request.charge_point_id:
             context.abort(
-                        grpc.StatusCode.INVALID_ARGUMENT,
-                        "charge point ID required"
-                    )
+                grpc.StatusCode.INVALID_ARGUMENT,
+                "charge point ID required"
+            )
 
-        status = self.repository.get_charge_point(request.charge_point_id)
+        charge_point = self.repository.get_charge_point(
+            request.charge_point_id
+        )
 
-        if status is None:
+        if charge_point is None:
             context.abort(
                 grpc.StatusCode.NOT_FOUND,
                 "Charge point not found"
             )
 
         return charge_point_pb2.ChargePoint(
-            charge_point_id = request.charge_point_id,
-            status = status
+            charge_point_id=request.charge_point_id,
+            status=charge_point["status"],
+            location=charge_point["location"],
+            max_power_kw=charge_point["max_power_kw"],
+            current_session_id=charge_point["current_session_id"]
         )
 
     def ReserveChargePoint(self, request, context):
@@ -44,8 +50,9 @@ class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
             )
 
         try:
-            status = self.repository.reserve_charge_point(
-                request.charge_point_id
+            charge_point = self.repository.reserve_charge_point(
+                request.charge_point_id,
+                request.session_id
             )
 
         except KeyError:
@@ -62,7 +69,8 @@ class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
 
         return charge_point_pb2.ChargePoint(
             charge_point_id=request.charge_point_id,
-            status=status
+            status=charge_point["status"],
+            location=charge_point["location"],
+            max_power_kw=charge_point["max_power_kw"],
+            current_session_id=charge_point["current_session_id"]
         )
-
-    

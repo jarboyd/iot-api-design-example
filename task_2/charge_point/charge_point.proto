@@ -7,11 +7,15 @@ enum ChargePointStatus {
     CHARGE_POINT_STATUS_AVAILABLE = 1;
     CHARGE_POINT_STATUS_OCCUPIED = 2;
     CHARGE_POINT_STATUS_OUT_OF_SERVICE = 3;
+    CHARGE_POINT_STATUS_RESERVED = 4;
 }
 
 message ChargePoint {
   string charge_point_id = 1;
   ChargePointStatus status = 2;
+  string location = 3;
+  int32 max_power_kw = 4;
+  string current_session_id = 5;
 }
 
 message GetChargePointRequest {
@@ -20,6 +24,7 @@ message GetChargePointRequest {
 
 message ReserveChargePointRequest {
   string charge_point_id = 1;
+  string session_id = 2;
 }
 
 service ChargePointService {
