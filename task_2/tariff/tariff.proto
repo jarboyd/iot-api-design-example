@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package charging.tariff.v1;
+
+message Tariff {
+    string tariff_id = 1;
+}
