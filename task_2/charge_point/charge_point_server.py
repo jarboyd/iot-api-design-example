@@ -2,10 +2,11 @@
 import grpc
 
 from concurrent.futures import ThreadPoolExecutor
-from charge_point_service import ChargePointService
+from charge_point.charge_point_service import ChargePointService
 
-import charge_point_pb2_grpc
+from charge_point import charge_point_pb2_grpc
 
+PORT = 50052
 
 def serve():
     server = grpc.server(ThreadPoolExecutor(max_workers=10))
@@ -14,10 +15,10 @@ def serve():
         ChargePointService(), server
     )
 
-    server.add_insecure_port("[::]:50052")
+    server.add_insecure_port(f"[::]:{PORT}")
     server.start()
 
-    print("ChargePointService running on port 50052")
+    print(f"ChargePointService running on port {PORT}")
 
     server.wait_for_termination()
 

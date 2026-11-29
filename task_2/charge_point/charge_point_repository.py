@@ -1,4 +1,4 @@
-import charge_point_pb2
+from charge_point import charge_point_pb2
 import threading
 
 class ChargePointRepository:

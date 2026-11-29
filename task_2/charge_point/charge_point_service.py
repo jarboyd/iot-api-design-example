@@ -1,8 +1,8 @@
 import grpc
-import charge_point_pb2
-import charge_point_pb2_grpc
+from charge_point import charge_point_pb2
+from charge_point import charge_point_pb2_grpc
 
-from charge_point_repository import ChargePointRepository
+from charge_point.charge_point_repository import ChargePointRepository
 
 class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
 

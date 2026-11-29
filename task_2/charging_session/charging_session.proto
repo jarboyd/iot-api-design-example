@@ -1,0 +1,56 @@
+syntax = "proto3";
+package charging.api.v1;
+
+enum ChargingSessionState {
+  CHARGING_SESSION_STATE_UNSPECIFIED = 0;
+  CHARGING_SESSION_STATE_PENDING = 1; // Vorgang angefragt, Autorisierung läuft
+  CHARGING_SESSION_STATE_PREPARING = 2; // Autorisiert, wartet auf Fahrzeug bzw. Ladebeginn
+  CHARGING_SESSION_STATE_CHARGING = 3; // Lädt
+  CHARGING_SESSION_STATE_SUSPENDED = 4; // Pausiert
+  CHARGING_SESSION_STATE_STOPPING = 6; // Stopp angefordert
+  CHARGING_SESSION_STATE_COMPLETED = 7; // Erfolgreich beendet
+  CHARGING_SESSION_STATE_CANCELLED = 8; // Abgebrochen
+  CHARGING_SESSION_STATE_FAILED = 9; // Fehler
+}
+
+message Tariff {
+  string tariff_id = 1;
+  double price_per_kwh_in_cents = 2;
+}
+
+message ChargingSession {
+  string session_id = 1;
+  string charge_point_id = 2;
+  ChargingSessionState charging_state = 3;
+  Tariff tariff = 4;
+  int32 charged_kwh_count = 5;
+}
+
+// Services
+
+service ChargingSessionService {
+  rpc CreateChargingSession(CreateChargingSessionRequest) returns (ChargingSession);
+  rpc GetChargingSession(GetChargingSessionRequest) returns (ChargingSession);
+  rpc ListChargingSessions(ListChargingSessionRequest) returns (ChargingSessionList);
+}
+
+// Request-Response-Messages
+
+message CreateChargingSessionRequest {
+  string charge_point_id = 1;
+  Tariff tariff = 2;
+}
+
+message GetChargingSessionRequest {
+  string session_id = 1;
+}
+
+message ListChargingSessionRequest {
+  int32 offset = 1;
+  int32 limit = 2;
+}
+
+message ChargingSessionList {
+  int32 total_count = 1;
+  repeated ChargingSession charging_sessions = 2;
+}
