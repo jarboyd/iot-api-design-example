@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package charging.metering.v1;
+
+message Measurement {
+    string measurement_id = 1;
+    string charging_session_id = 2;
+    uint64 timestamp_unix = 3;
+
+    uint32 power_w = 4;
+    uint32 total_energy_wh = 5; // relevant for billing -> integer
+    double temperature_c = 6;
+}
