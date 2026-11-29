@@ -12,25 +12,25 @@ class ChargePointRepository:
             "CP-001": {
                 "status": charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE,
                 "location": "Wolfenbuettel",
-                "max_power_kw": 22,
+                "max_power_w": 22000,
                 "current_session_id": ""
             },
             "CP-002": {
                 "status": charge_point_pb2.CHARGE_POINT_STATUS_AVAILABLE,
                 "location": "Braunschweig",
-                "max_power_kw": 50,
+                "max_power_w": 50000,
                 "current_session_id": ""
             },
             "CP-003": {
                 "status": charge_point_pb2.CHARGE_POINT_STATUS_OCCUPIED,
                 "location": "Wolfsburg",
-                "max_power_kw": 150,
+                "max_power_w": 150000,
                 "current_session_id": "CS-a1b2"
             },
             "CP-004": {
                 "status": charge_point_pb2.CHARGE_POINT_STATUS_OUT_OF_SERVICE,
                 "location": "Goslar",
-                "max_power_kw": 11,
+                "max_power_w": 11000,
                 "current_session_id": ""
             }
         }

@@ -33,7 +33,7 @@ class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
             charge_point_id=request.charge_point_id,
             status=charge_point["status"],
             location=charge_point["location"],
-            max_power_kw=charge_point["max_power_kw"],
+            max_power_w=charge_point["max_power_w"],
             current_session_id=charge_point["current_session_id"]
         )
 
@@ -77,7 +77,7 @@ class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
             charge_point_id=request.charge_point_id,
             status=charge_point["status"],
             location=charge_point["location"],
-            max_power_kw=charge_point["max_power_kw"],
+            max_power_w=charge_point["max_power_w"],
             current_session_id=charge_point["current_session_id"]
         )
 
@@ -118,7 +118,7 @@ class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
             charge_point_id=request.charge_point_id,
             status=charge_point["status"],
             location=charge_point["location"],
-            max_power_kw=charge_point["max_power_kw"],
+            max_power_w=charge_point["max_power_w"],
             current_session_id=charge_point["current_session_id"]
         )
 
@@ -159,7 +159,7 @@ class ChargePointService(charge_point_pb2_grpc.ChargePointServiceServicer):
             charge_point_id=request.charge_point_id,
             status=charge_point["status"],
             location=charge_point["location"],
-            max_power_kw=charge_point["max_power_kw"],
+            max_power_w=charge_point["max_power_w"],
             current_session_id=charge_point["current_session_id"]
         )
 
