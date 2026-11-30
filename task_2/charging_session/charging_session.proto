@@ -19,11 +19,14 @@ message Tariff {
 }
 
 message ChargingSession {
+  reserved 4;
+  reserved "tariff";
+  
   string session_id = 1;
   string charge_point_id = 2;
   ChargingSessionState charging_state = 3;
-  Tariff tariff = 4;
   int32 charged_kwh_count = 5;
+  string tariff_id = 6;
 }
 
 // Services
@@ -37,8 +40,11 @@ service ChargingSessionService {
 // Request-Response-Messages
 
 message CreateChargingSessionRequest {
+  reserved 2;
+  reserved "tariff";
+  
   string charge_point_id = 1;
-  Tariff tariff = 2;
+  string tariff_id = 3;
 }
 
 message GetChargingSessionRequest {

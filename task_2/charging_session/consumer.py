@@ -9,7 +9,7 @@ def print_charging_session(charging_session: charging_session_pb2.ChargingSessio
         f"  ID: {charging_session.session_id}, "
         f"Ladesäule: {charging_session.charge_point_id or '-'}, "
         f"Status: {charging_session_pb2.ChargingSessionState.Name(charging_session.charging_state)}, "
-        f"Tarif: {charging_session.tariff.tariff_id} ({charging_session.tariff.price_per_kwh_in_cents} ct/kWh), "
+        f"Tarif: {charging_session.tariff_id}, "
         f"Geladen: {charging_session.charged_kwh_count} kWh"
     )
 
@@ -20,10 +20,7 @@ with grpc.insecure_channel(f"localhost:{PORT}") as channel:
     # Create charging session
     charging_session = stub.CreateChargingSession(charging_session_pb2.CreateChargingSessionRequest(
         charge_point_id="CP-001",
-        tariff=charging_session_pb2.Tariff(
-            tariff_id="T-123",
-            price_per_kwh_in_cents=38
-        )
+        tariff_id="T-123",
     ), timeout=5)
     created_session_id = charging_session.session_id
     print(f"Charging session {created_session_id} created")
@@ -34,10 +31,7 @@ with grpc.insecure_channel(f"localhost:{PORT}") as channel:
     try:
         charging_session = stub.CreateChargingSession(charging_session_pb2.CreateChargingSessionRequest(
             charge_point_id="CP-001",
-            tariff=charging_session_pb2.Tariff(
-                tariff_id="T-456",
-                price_per_kwh_in_cents=41
-            )
+            tariff_id="T-456",
         ), timeout=5)
         print(f"Charging session {charging_session.session_id} created")
     except grpc.RpcError as e:

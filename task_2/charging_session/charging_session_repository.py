@@ -7,10 +7,7 @@ class ChargingSessionRepository:
             "CS-a1b2": charging_session_pb2.ChargingSession(
                 session_id="CS-a1b2",
                 charging_state=charging_session_pb2.CHARGING_SESSION_STATE_CHARGING,
-                tariff=charging_session_pb2.Tariff(
-                    tariff_id="T-4711",
-                    price_per_kwh_in_cents=38
-                ),
+                tariff_id="T-4711",
                 charged_kwh_count=30
             )
         }

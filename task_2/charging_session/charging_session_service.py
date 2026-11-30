@@ -21,25 +21,28 @@ class ChargingSessionService(charging_session_pb2_grpc.ChargingSessionServiceSer
                 "charge point ID is required"
             )
 
-        if not request.tariff:
+        if not request.tariff_id:
             context.abort(
                 grpc.StatusCode.INVALID_ARGUMENT,
-                "tariff is required"
+                "tariff ID is required"
             )
 
         # charge point call
         with grpc.insecure_channel(f"localhost:{CHARGE_POINT_SERVICE_PORT}") as channel:
             cp_stub = cp_pb2_grpc.ChargePointServiceStub(channel)
             try:
+                session_id = str(uuid4())
+                
                 charge_point = cp_stub.ReserveChargePoint(cp_pb2.ReserveChargePointRequest(
-                    charge_point_id=request.charge_point_id
+                    charge_point_id=request.charge_point_id,
+                    session_id=session_id
                 ), timeout=context.time_remaining())
 
                 charging_session = charging_session_pb2.ChargingSession(
-                    session_id=str(uuid4()),
+                    session_id=session_id,
                     charge_point_id=charge_point.charge_point_id,
                     charging_state=charging_session_pb2.CHARGING_SESSION_STATE_PENDING,
-                    tariff=request.tariff,
+                    tariff_id=request.tariff_id,
                     charged_kwh_count=0
                 )
 

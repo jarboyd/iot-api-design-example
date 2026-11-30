@@ -11,7 +11,7 @@ message Tariff {
 }
 
 message CreateTariffRequest {
-    string price_per_kwh_ct = 1;
+    uint32 price_per_kwh_ct = 1;
 }
 
 message GetTariffRequest {
