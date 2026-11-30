@@ -37,3 +37,17 @@ python -m metering.metering_server
 ```bash
 python -m charging_session.consumer
 ```
+
+### Demo ausführen
+
+```bash
+python -m client.demo_charger
+```
+
+Der Charger erstellt einige Tarife und wartet dann auf die erstellte Charging session ID, bevor Messwerte gesendet werden.
+
+```bash
+python -m client.demo_car
+```
+
+Das Auto sucht den günstigsten Tarif aus und startet dann damit einen Ladevorgang. Die angezeigte Vorgangs-ID kann beim Charger eingegeben werden um Beispielhafte Messwerte zu senden.
