@@ -13,7 +13,7 @@ with grpc.insecure_channel(f"localhost:{TARIFF_PORT}") as tariff_channel:
 
     for _ in range(3):
         tariff: tariff_pb2.Tariff = stub.CreateTariff(
-            tariff_pb2.CreateTariffRequest(price_per_kwh_ct=random.randrange(20, 60))
+            tariff_pb2.CreateTariffRequest(price_per_kwh_ct=random.randrange(10, 25))
         )
         print(f"Tariff {tariff.tariff_id} created with price {tariff.price_per_kwh_ct}")
 
