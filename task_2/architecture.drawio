@@ -1,0 +1,65 @@
+<mxfile host="Electron">
+  <diagram name="Architektur (Code)" id="0">
+    <mxGraphModel dx="2414" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;" value="Client&lt;br&gt;grpc.RpcError Handling" vertex="1">
+          <mxGeometry height="70" width="170" x="-60" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="cs" parent="1" style="swimlane;html=1;startSize=30;fillColor=#dae8fc;" value="ChargingSessionService :50051" vertex="1">
+          <mxGeometry height="110" width="260" x="320" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_rpc" parent="cs" style="text;html=1;align=left;verticalAlign=top;" value="CreateChargingSession&lt;br&gt;GetChargingSession&lt;br&gt;ListChargingSessions (offset/limit)" vertex="1">
+          <mxGeometry height="60" width="240" x="10" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cp" parent="1" style="swimlane;html=1;startSize=30;fillColor=#d5e8d4;" value="ChargePointService :50052" vertex="1">
+          <mxGeometry height="110" width="260" x="770" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cp_rpc" parent="cp" style="text;html=1;align=left;verticalAlign=top;" value="GetChargePoint&lt;br&gt;ReserveChargePoint&lt;br&gt;OccupyChargePoint&lt;br&gt;ReleaseChargePoint" vertex="1">
+          <mxGeometry height="70" width="240" x="10" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tariff" parent="1" style="swimlane;html=1;startSize=30;fillColor=#fff2cc;" value="TariffService :50053" vertex="1">
+          <mxGeometry height="100" width="260" x="320" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tariff_rpc" parent="tariff" style="text;html=1;align=left;verticalAlign=top;" value="CreateTariff&lt;br&gt;GetTariff&lt;br&gt;GetTariffs" vertex="1">
+          <mxGeometry height="50" width="240" x="10" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="metering" parent="1" style="swimlane;html=1;startSize=30;fillColor=#e1d5e7;" value="MeteringService :50054" vertex="1">
+          <mxGeometry height="100" width="260" x="320" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="metering_rpc" parent="metering" style="text;html=1;align=left;verticalAlign=top;" value="LogMeasurement&lt;br&gt;GetMeasurements&lt;br&gt;GetMeasurementsStream (stream)" vertex="1">
+          <mxGeometry height="50" width="240" x="10" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="client" style="endArrow=classic;html=1;" target="cs" value="Unary CreateChargingSession&lt;br&gt;Timeout 5 s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="cs" style="endArrow=classic;html=1;" target="cp" value="Unary ReserveChargePoint&lt;br&gt;Deadline: time_remaining()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="client" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" target="tariff" value="Unary&lt;br&gt;CreateTariff / GetTariffs">
+          <mxGeometry relative="1" x="0.1287" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="25" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="client" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" target="metering" value="Unary LogMeasurement&lt;br&gt;Server Streaming GetMeasurementsStream">
+          <mxGeometry relative="1" x="0.4175" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="25" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="roles" parent="1" style="text;html=1;align=center;fontStyle=2;" value="Provider gegenüber Client&lt;br&gt;Consumer gegenüber ChargePointService" vertex="1">
+          <mxGeometry height="40" width="260" x="320" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="errors" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fillColor=#f8cecc;" value="&lt;b&gt;Status Codes&lt;/b&gt;&lt;br&gt;INVALID_ARGUMENT&lt;br&gt;NOT_FOUND&lt;br&gt;FAILED_PRECONDITION&lt;br&gt;&lt;i&gt;werden an den Client weitergegeben&lt;/i&gt;" vertex="1">
+          <mxGeometry height="100" width="260" x="700" y="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
